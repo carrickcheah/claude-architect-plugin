@@ -1,0 +1,14 @@
+{
+  "name": "claude-architect-marketplace",
+  "owner": {
+    "name": "Carrick Cheah",
+    "email": "carrick.cheah@green-methods.com"
+  },
+  "plugins": [
+    {
+      "name": "claude-architect",
+      "source": "./",
+      "description": "AI Solution Architecture designer and review board"
+    }
+  ]
+}

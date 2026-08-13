@@ -1,0 +1,11 @@
+{
+  "name": "claude-architect",
+  "version": "0.1.0",
+  "description": "AI Solution Architecture designer and review board: designs model-based solutions through structured discovery and reviews architectures against 7 domains / 38 objectives with Well-Architected style scored reports",
+  "author": {
+    "name": "Carrick Cheah",
+    "email": "carrick.cheah@green-methods.com"
+  },
+  "license": "MIT",
+  "keywords": ["architecture", "ai-solutions", "review", "well-architected", "design", "rag", "agents"]
+}
