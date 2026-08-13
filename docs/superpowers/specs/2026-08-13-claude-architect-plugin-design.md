@@ -205,6 +205,13 @@ architecture discussed in chat).
    both (architecture doc and its review report, cross-linked). Mid-pipeline,
    the designer asks the user only when it hits a genuine fork it cannot
    resolve from discovery answers (two valid patterns with a real trade-off).
+6. **Handoff (Domain 6).** After saving, the command closes with the map for
+   what's next — outside this plugin's scope: turn the approved architecture
+   into an implementation plan (e.g. superpowers:writing-plans), execute it
+   phase-by-phase with the user's existing simplify/review/test/commit
+   workflow, and when built, run `/claude-architect:review <src-dir>` to
+   verify the implementation still conforms to the approved architecture.
+   The plugin never embeds or duplicates the implementation workflow itself.
 
 ## 10. Templates
 
