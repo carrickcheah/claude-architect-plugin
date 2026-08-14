@@ -12,6 +12,9 @@ and ask the 8 questions EXACTLY as specified: one per message via
 AskUserQuestion, in order, options as given. Facts already stated (in
 $ARGUMENTS or this conversation) become the pre-selected recommended option
 to confirm. Q8 requires at least one numeric target before proceeding.
+If AskUserQuestion is unavailable (non-interactive session), ask the same
+question in plain text with its options and END YOUR TURN — the answer
+arrives when the session is resumed; never invent answers to skip ahead.
 Derive the slug (short kebab-case system name, e.g. `support-bot`).
 
 ## Phase 2 — Generate
@@ -48,7 +51,9 @@ Progress: one line per step ("Draft complete", "Board round 1: 2 HIGH /
 Present IN FULL: the final architecture doc, then its final review report
 (scorecard + surviving findings). Ask via AskUserQuestion: approve and save,
 or revise (with feedback → one more targeted revise + board round, then
-back to this gate).
+back to this gate). If AskUserQuestion is unavailable, ask in plain text
+and end the turn — the gate fails closed until an explicit approval arrives
+on resume; NEVER save without it.
 
 On approval: create ./doc/plans/ if missing; save BOTH files, cross-linked
 in their headers:
