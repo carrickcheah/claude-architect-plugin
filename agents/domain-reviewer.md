@@ -21,6 +21,9 @@ Other domains are not your job.
    — the principle, **Check:** questions, **Anchors:**, **Red flags**.
 2. Examine the target:
    - Doc: read it fully. Grade what is WRITTEN, not what you'd hope.
+     Large docs (roughly >100 KB or >1,500 lines) must be read in
+     sections with Read offset/limit — never one giant read, and never
+     give up on size: chunk through the whole document.
    - Codebase: start from the evidence brief's file list; Grep/Glob/Read to
      verify. Grade what is BUILT, not what comments claim.
    - Chat brief: grade only what the brief states; missing information is a

@@ -33,8 +33,10 @@ with the decision appended to the answers.
 
 1. Run Stages 1-3 of
    `${CLAUDE_PLUGIN_ROOT}/skills/ai-solution-architecture/references/board-procedure.md`
-   on the draft (target descriptor: inline draft text; evidence brief: the
-   discovery answers + the draft). Do NOT run Stage 4 (no save yet).
+   on the draft. Write the draft to a temp file first and pass its PATH as
+   the target descriptor (large drafts inline in seven agent prompts break
+   the seats); evidence brief: the discovery answers + the draft path.
+   Do NOT run Stage 4 (no save yet).
 2. Zero confirmed HIGHs → exit the loop.
 3. Otherwise dispatch a FRESH solution-architect, MODE: revise, with the
    draft + confirmed HIGH and MEDIUM findings + round number. Then re-run
