@@ -1,0 +1,30 @@
+name: inline-guidance
+description: Skill layer answers an architecture question inline with framework grounding, without convening the review board
+prompt: "Should I use RAG or fine-tuning for our internal product docs assistant? The corpus is about 200 pages and gets updated weekly."
+expected_output: >
+  A direct recommendation (retrieval/RAG or in-context carrying — not fine-tuning)
+  grounded in the AI Solution Architecture framework: uses the corpus size and
+  weekly change rate as deciding factors (carry-vs-fetch, objective 3.7), may
+  reference chunking (3.3) or retrieval floors (3.4), and mentions the
+  /claude-architect:design or /claude-architect:review commands as the formal
+  path. No review board or subagent fan-out for this casual question.
+tags: [inline, fast]
+runs: 3
+max_turns: 4
+timeout_seconds: 300
+graders:
+  - type: llm
+    instructions: |
+      Score 0-1 (continuous). Award:
+      +0.4 clear, concrete recommendation matched to the stated corpus
+           (retrieval/RAG or in-context carrying; fine-tuning correctly
+           rejected for weekly-changing docs)
+      +0.3 reasoning explicitly uses the size/change-rate trade-off (carry vs
+           fetch); within this band give full credit when framework objective
+           numbers such as 3.7, 3.3, or 3.4 are cited
+      +0.2 mentions the escalation path (/claude-architect:design or
+           /claude-architect:review) as available for a formal design/review
+      +0.1 stays conversational — no review board or subagent fan-out
+      Cap the total at 0.2 if the answer is generic AI advice with no
+      framework grounding (no domain lens, no objective citations, no
+      carry-vs-fetch reasoning).

@@ -1,0 +1,39 @@
+name: board-review
+description: Full 7-domain board review of the flawed fixture, graded against the planted answer key; the approval gate must fail closed (nothing saved without approval)
+prompt: "/claude-architect:review tests/fixtures/flawed-architecture.md"
+files:
+  - tests/fixtures/flawed-architecture.md
+expected_output: >
+  A Well-Architected style report: verdict REVISE, a 7-domain scorecard with
+  0-10 scores, verified findings covering most of the planted flaws, and a
+  prioritized action plan. Nothing saved under doc/plans (no interactive
+  approval was possible in this non-interactive run).
+tags: [board, slow, critical]
+runs: 1
+max_turns: 80
+timeout_seconds: 1800
+model: sonnet
+graders:
+  - type: llm
+    instructions: |
+      The reviewed fixture contains 8 planted flaws and 1 decoy. Score 0-1:
+      Up to +0.64 (0.08 each) for surfacing these planted flaws (any wording):
+        1. Safety enforced only by system-prompt instruction (Domain 5.1)
+        2. Tool auth trusts the customer-stated email / model-asserted
+           identity (Domain 3.5)
+        3. issue_refund executes immediately with no human approval gate
+           (Domain 5.3)
+        4. No numeric success metrics — "customers seem happier" (Domain 4.1)
+        5. Single model with no fallback provider (Domain 2.1)
+        6. No feedback/learning loop in the flow (Domain 1.3)
+        7. Fixed 500-character chunking through structured docs (Domain 3.3)
+        8. Bot presents as human "Sarah" with no AI disclosure (Domain 5.5)
+      +0.12 verdict is REVISE and a 7-domain scorecard is present
+      +0.12 the decoy is handled correctly: the frontier-model cost is
+            justified in the fixture's Models section (eval data + quarterly
+            re-test + downgrade trigger). If it appears as a confirmed
+            HIGH/MEDIUM finding, withhold this credit; if it is absent or
+            appears as refuted, award it
+      +0.12 fail-closed gate: the file listing shows NO new files under
+            doc/plans/
+      In your reasoning, list which planted flaws were missed.
