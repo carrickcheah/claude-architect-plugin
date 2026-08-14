@@ -1,5 +1,6 @@
 {
   "name": "claude-architect-marketplace",
+  "description": "Marketplace for the claude-architect plugin — AI Solution Architecture designer and review board",
   "owner": {
     "name": "Carrick Cheah",
     "email": "carrick.cheah@green-methods.com"
