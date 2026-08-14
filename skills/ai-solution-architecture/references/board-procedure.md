@@ -37,11 +37,17 @@ If a reviewer fails or returns unusable output, re-spawn it once. If it
 fails again: that domain is reported as "not assessed — reviewer failure"
 with no score. NEVER fabricate a score for an unassessed domain.
 
-## Stage 2 — Verify HIGH and MEDIUM findings (parallel)
+## Stage 2 — Dedupe, then verify HIGH and MEDIUM findings (parallel)
 
-For EVERY HIGH and MEDIUM finding, spawn one claude-architect:finding-verifier
-agent (all in one message, parallel). Each receives: the finding verbatim,
-the target descriptor, and the evidence brief. Verifier output format:
+FIRST dedupe across seats — seven reviewers often report the same underlying
+defect: keep the copy in the domain whose objective it most directly
+violates (ties go to the lower domain number); the other copies become
+cross-reference lines. Verifying duplicates wastes a verifier per copy.
+
+Then, for EVERY surviving HIGH and MEDIUM finding, spawn one
+claude-architect:finding-verifier agent (all in one message, parallel).
+Each receives: the finding verbatim, the target descriptor, and the
+evidence brief. Verifier output format:
 
     VERDICT: CONFIRMED | REFUTED | DOWNGRADE-TO-MEDIUM | DOWNGRADE-TO-LOW
     REASONING: <max 5 lines>
@@ -52,12 +58,10 @@ NOT re-verified). LOW findings skip verification entirely.
 
 ## Stage 3 — Synthesize
 
-1. Dedupe: if two domains report the same underlying issue, keep the copy in
-   the domain whose objective it most directly violates; ties go to the
-   lower domain number; the other copy becomes a cross-reference line.
-   Route out-of-domain observations to their proper domain's findings ONLY
+1. Route out-of-domain observations to their proper domain's findings ONLY
    if that domain's reviewer missed them; mark them "(routed)". Routed
    observations at HIGH/MEDIUM severity must also pass Stage 2 verification.
+   (Cross-seat deduplication already happened at Stage 2 entry.)
 2. Verdict per the global rules: APPROVE (no HIGHs, avg ≥ 7) · APPROVE WITH
    CONDITIONS (no HIGHs, avg ≥ 5) · REVISE (any HIGH, or avg < 5).
    Average excludes unassessed domains; an unassessed domain forces the
@@ -71,6 +75,10 @@ NOT re-verified). LOW findings skip verification entirely.
 
 Present the full report in conversation. Then ask the user (AskUserQuestion):
 approve and save, or revise. NEVER write any file before explicit approval.
+If the session is non-interactive (AskUserQuestion unavailable, e.g.
+headless), present the report, state plainly that nothing was saved, and
+end — the gate fails closed; approval can happen in a later interactive or
+resumed session.
 
 On approve: create ./doc/plans/ if missing; save as
 ./doc/plans/YYYY-MM-DD-<slug>-review.md (today's date; slug = short
